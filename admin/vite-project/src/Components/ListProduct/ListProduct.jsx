@@ -31,8 +31,8 @@ body:JSON.stringify({id:id})
   return (
     <div className='list-product'>
       <h1>All Products</h1>
-      <div className="listproduct-format-main">
-        <p>Products</p>
+      <div className="listproduct-format-main listproduct-header">
+        <p>Image</p>
         <p>Title</p>
         <p>Old Price</p>
         <p>New Price</p>
@@ -40,20 +40,25 @@ body:JSON.stringify({id:id})
         <p>Remove</p>
       </div>
       <div className="listproduct-allproducts">
-<hr/>
-{allproducts.map((product,index)=>{
-return <> 
-<div key={index}className="listproduct-format-main listproduct-format">
-<img src={product.image} alt="" className="listproduct-product-icon" />
-<p>{product.name}</p>
-<p>${product.old_price}</p>
-<p>${product.new_price}</p>
-<p>{product.category}</p>
-<img onClick={()=>{remove_product(product.id)}} className='listproduct-remove-icon' src={cross_icon} alt="" />
-    </div>
-    <hr/>
-    </>
-})}
+        <hr/>
+        {allproducts.map((product) => (
+          <React.Fragment key={product.id || product._id}>
+            <div className="listproduct-format-main listproduct-format">
+              <img src={product.image} alt={product.name} className="listproduct-product-icon" />
+              <p>{product.name}</p>
+              <p>${product.old_price}</p>
+              <p>${product.new_price}</p>
+              <p>{product.category}</p>
+              <img
+                onClick={() => remove_product(product.id)}
+                className='listproduct-remove-icon'
+                src={cross_icon}
+                alt="Remove"
+              />
+            </div>
+            <hr/>
+          </React.Fragment>
+        ))}
       </div>
     </div>
   )

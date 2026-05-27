@@ -67,6 +67,14 @@ old_price: {
 type : Number,
 required:true,
 },
+description: {
+    type: String,
+    required: false,
+},
+tags: {
+    type: [String],
+    required: false,
+},
 
 date: {
     type : Date,
@@ -95,6 +103,8 @@ app.post('/addproduct',async (req,res)=>{
         name:req.body.name,
         image:req.body.image,
         category:req.body.category,
+        description: req.body.description,
+        tags: req.body.tags || [],
         new_price:req.body.new_price,
         old_price:req.body.old_price,
     });
@@ -178,27 +188,25 @@ cartData:cart,
 //Creating endpoint for user login
 app.post('/login',async (req,res)=>{
    
-    let user =await Users.findOne({emai1:req.body.email});
+    let user = await Users.findOne({email:req.body.email});
     
     if (user) {
         const passCompare = req.body.password === user.password;
     
-    if (passCompare) {
-    const data = {
-    user:{
-    id:user.id
+        if (passCompare) {
+            const data = {
+                user:{
+                    id:user.id
+                }
+            }
+            const token = jwt.sign(data,'secret_ecom');
+            res.json({success:true,token});
+        } else {
+            res.json({success:false,errors:"Wrong Password"});
+        }
+    } else {
+        res.json({success:false,errors:"Wrong Email Id"});
     }
-}
-const token = jwt.sign(data,'secret_ecom');
-res.json({success:true,token});
-}
-else{
-    res.json({success:false,errors:"Wrong Password"});
-}
-}
-else{
-    res.json({success:false,errors:"Wrong Email Id"})
-}
 })
   
 // Creating endpoint for newcollection data
@@ -216,6 +224,13 @@ app.get('/popularinwomen',async (req,res)=>{
     let popular_in_women= products.slice(0,4);
     console.log("Popular in women fetched");
     res.send(popular_in_women);
+})
+
+app.get('/popularinmen',async (req,res)=>{
+    let products = await Product.find ({category:"men"});
+    let popular_in_men= products.slice(0,4);
+    console.log("Popular in men fetched");
+    res.send(popular_in_men);
 })
 
 //Creating middleware to fetch user

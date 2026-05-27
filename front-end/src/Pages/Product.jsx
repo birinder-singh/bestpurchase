@@ -17,8 +17,8 @@ const Product = () => {
     <div>
       <Breadcrum product={product} />
       <ProductDisplay product={product} />
-      <DescriptionBox/>
-      <RelatedProducts/>
+      <DescriptionBox description={product?.description} />
+      <RelatedProducts currentId={product?.id} />
     </div>
   )
 }

@@ -11,8 +11,11 @@ name:"",
 image:"",
 category:"women",
 new_price:"",
-old_price:""
+old_price:"",
+description:""
 })
+
+
 
 const imageHandler = (e) =>{
   setImage(e.target.files[0]);
@@ -25,6 +28,11 @@ const Add_Product = async ()=> {
 console.log(productDetails);
   let responseData;
   let product = productDetails;
+
+  // convert comma-separated tags string to array if present
+  if (product.tags && typeof product.tags === 'string') {
+    product.tags = product.tags.split(',').map(t=>t.trim()).filter(Boolean);
+  }
 
   let formData = new FormData();
 formData.append('product',image);
@@ -90,6 +98,16 @@ await fetch('http://localhost:4000/addproduct',{
 </label> 
 <input onChange={imageHandler} type="file" name='image' id='file-input' hidden/>
 </div>
+
+  <div className="addproduct-itemfield">
+  <p>Product Description</p>
+  <textarea value={productDetails.description} onChange={changeHandler} name='description' placeholder='Write product description here' rows={5}></textarea>
+  </div>
+
+  <div className="addproduct-itemfield">
+  <p>Tags (comma separated)</p>
+  <input value={productDetails.tags || ''} onChange={changeHandler} type="text" name='tags' placeholder='e.g. Modern, Latest, Summer' />
+  </div>
 <button onClick={()=>{Add_Product()}}  className='addproduct-btn'>ADD</button>
 </div>
     

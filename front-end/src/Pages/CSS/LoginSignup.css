@@ -35,6 +35,13 @@ color:#5c5c5c;
 font-size: 18px;
 }
 
+.loginsignup-error{
+margin-top: 20px;
+color: #d62828;
+font-size: 16px;
+font-weight: 600;
+}
+
 .loginsignup-container button{
 width: 580px;
 height: 72px;

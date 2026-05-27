@@ -47,7 +47,7 @@ const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 </div>
  
  <div className="productdisplay-right-description">
- Thin but not see-through, comfortable, and lightweight to wear. This casual and modern men's pullover hoodie is perfect for winter, spring, autumn, or cool summer.
+ {product.description || 'No description available for this product.'}
  </div>
 <div className="productdisplay-right-size">
     <h1>Select Size</h1>
@@ -66,8 +66,8 @@ const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 </div>
 
 <button onClick={() => {addToCart(product.id, selectedSize)}}>ADD TO CART</button>
-<p className='productdisplay-right-category'><span>Category : </span>Women, T-Shirt, Crop-Top</p>
-<p className='productdisplay-right-category'><span>Tags : </span>Modern, Latest</p>
+<p className='productdisplay-right-category'><span>Category : </span>{product?.category ? (product.category.charAt(0).toUpperCase() + product.category.slice(1)) : 'Uncategorized'} - {product?.name}</p>
+<p className='productdisplay-right-category'><span>Tags : </span>{product?.tags && product.tags.length>0 ? product.tags.join(', ') : 'Modern, Latest'}</p>
 </div>
 
 </div>

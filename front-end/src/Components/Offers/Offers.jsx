@@ -7,7 +7,7 @@ const Offers = () => {
   const navigate = useNavigate();
 
   const handleCheckNow = () => {
-    navigate('/');
+    navigate('/ladies');
   }
 
   return (

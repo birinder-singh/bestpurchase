@@ -8,14 +8,14 @@ const NewCollections = () => {
   const [new_collection,setNew_collection] = useState([]);
 
   useEffect(()=>{
-  fetch('http://localhost:4000/newcollections')
+  fetch('http://localhost:4000/popularinmen')
   .then((response)=>response.json())
   .then((data)=>setNew_collection(data));
   },[])
 
   return (
     <div className='new-collections'>
-      <h1>NEW COLLECTIONS</h1>
+      <h1>POPULAR IN MEN</h1>
       <hr/>
       <div className="collections">
        {new_collection.map((item,i)=>{
