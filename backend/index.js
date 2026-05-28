@@ -128,6 +128,25 @@ app.post('/removeproduct',async (req,res)=>{
     })
 })
 
+//Creating API for updating products
+app.post('/updateproduct', async (req,res)=>{
+    const updateData = {
+        name:req.body.name,
+        image:req.body.image,
+        category:req.body.category,
+        description:req.body.description,
+        tags:req.body.tags || [],
+        new_price:req.body.new_price,
+        old_price:req.body.old_price,
+    }
+    const updated = await Product.findOneAndUpdate({id:req.body.id}, updateData, {new:true});
+    if (!updated) {
+        return res.status(404).json({ success:false, error:'Product not found' });
+    }
+    console.log('Updated', updated.id);
+    res.json({ success:true, product: updated });
+})
+
 //Creating API for getting all products
 
 app.get('/allproducts', async (req,res)=>{

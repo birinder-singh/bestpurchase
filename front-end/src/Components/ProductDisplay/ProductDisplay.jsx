@@ -67,7 +67,7 @@ const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
 
 <button onClick={() => {addToCart(product.id, selectedSize)}}>ADD TO CART</button>
 <p className='productdisplay-right-category'><span>Category : </span>{product?.category ? (product.category.charAt(0).toUpperCase() + product.category.slice(1)) : 'Uncategorized'} - {product?.name}</p>
-<p className='productdisplay-right-category'><span>Tags : </span>{product?.tags && product.tags.length>0 ? product.tags.join(', ') : 'Modern, Latest'}</p>
+<p className='productdisplay-right-category'><span>Specifications : </span>{product?.tags && product.tags.length>0 ? product.tags.join(', ') : 'Modern, Latest'}</p>
 </div>
 
 </div>

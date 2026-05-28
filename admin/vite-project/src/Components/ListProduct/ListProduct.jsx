@@ -1,32 +1,38 @@
 import React,{useEffect,useState} from 'react'
+import { useNavigate } from 'react-router-dom'
 import './ListProduct.css'
 import cross_icon from '../../assets/cross_icon.png'
 
 const ListProduct = () => {
 
-const [allproducts,setAllProducts]=useState([]);
+  const [allproducts,setAllProducts]=useState([]);
+  const navigate = useNavigate();
 
-const fetchInfo = async ()=>{
-  await  fetch('http://localhost:4000/allproducts')
-  .then((res)=>res.json())
-  .then((data)=>{setAllProducts(data)});
-}
+  const fetchInfo = async ()=>{
+    await  fetch('http://localhost:4000/allproducts')
+    .then((res)=>res.json())
+    .then((data)=>{setAllProducts(data)});
+  }
 
-useEffect(()=>{
-    fetchInfo();
-},[])
+  useEffect(()=>{
+      fetchInfo();
+  },[])
 
-const remove_product = async (id)=>{
-  await fetch('http://localhost:4000/removeproduct',{
- method:'POST',
- headers:{
-Accept:'application/json',
-'Content-Type':'application/json',
-},
-body:JSON.stringify({id:id})
-  })
-  await fetchInfo();
-}
+  const remove_product = async (id)=>{
+    await fetch('http://localhost:4000/removeproduct',{
+      method:'POST',
+      headers:{
+        Accept:'application/json',
+        'Content-Type':'application/json',
+      },
+      body:JSON.stringify({id:id})
+    })
+    await fetchInfo();
+  }
+
+  const edit_product = (product) => {
+    navigate('/addproduct', { state: { product } });
+  }
 
   return (
     <div className='list-product'>
@@ -38,6 +44,7 @@ body:JSON.stringify({id:id})
         <p>New Price</p>
         <p>Category</p>
         <p>Remove</p>
+        <p>Edit</p>
       </div>
       <div className="listproduct-allproducts">
         <hr/>
@@ -55,6 +62,7 @@ body:JSON.stringify({id:id})
                 src={cross_icon}
                 alt="Remove"
               />
+              <button className='listproduct-edit-btn' onClick={() => edit_product(product)}>Edit</button>
             </div>
             <hr/>
           </React.Fragment>

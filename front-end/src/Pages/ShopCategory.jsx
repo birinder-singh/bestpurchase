@@ -26,6 +26,14 @@ const ShopCategory = (props) => {
     return filtered;
   }, [all_product, props.category, sortMode]);
   const navigate = useNavigate();
+  const nextCategoryRoute = props.category === 'men'
+    ? '/ladies'
+    : props.category === 'women'
+      ? '/kids'
+      : props.category === 'kid'
+        ? '/gents'
+        : '/gents';
+
   return (
     <div className='shop-category'>
     <img className='shopcategory-banner' src={props.banner} alt="" height="100%" width="100%"/>
@@ -63,7 +71,7 @@ const ShopCategory = (props) => {
 })}
 </div>
 
-<div className="shopcategory-loadmore" onClick={() => navigate('/gents')} style={{cursor:'pointer'}}>
+<div className="shopcategory-loadmore" onClick={() => navigate(nextCategoryRoute)} style={{cursor:'pointer'}}>
 Explore More
 </div>
     </div>
